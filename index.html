@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body {
+            background-color: transparent;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            font-family: sans-serif;
+            overflow: hidden;
+            cursor: pointer; /* ليشعر المستخدم أنه يمكنه الضغط */
+        }
+        #timer {
+            font-size: 120px;
+            font-weight: bold;
+            color: #f1e7d0;
+            text-shadow: 2px 2px 15px rgba(0,0,0,0.7);
+            padding: 20px;
+            border: 3px solid #f1e7d0;
+            border-radius: 20px;
+            background: rgba(0,0,0,0.4);
+            min-width: 350px;
+            text-align: center;
+            user-select: none;
+        }
+    </style>
+</head>
+<body onclick="toggleTimer()" oncontextmenu="resetTimer(); return false;">
+
+    <div id="timer">50:00</div>
+
+    <script>
+        let timeLeft = 50 * 60;
+        let isRunning = true; // سيبدأ تلقائياً
+
+        function updateDisplay() {
+            let mins = Math.floor(timeLeft / 60);
+            let secs = timeLeft % 60;
+            document.getElementById('timer').textContent = 
+                `${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
+        }
+
+        // دالة التشغيل والإيقاف
+        function toggleTimer() {
+            isRunning = !isRunning;
+        }
+
+        function resetTimer() {
+            timeLeft = 50 * 60;
+            updateDisplay();
+        }
+
+        // محرك العداد
+        setInterval(() => {
+            if (isRunning && timeLeft > 0) {
+                timeLeft--;
+                updateDisplay();
+            }
+        }, 1000);
+
+        updateDisplay();
+    </script>
+</body>
+</html>
